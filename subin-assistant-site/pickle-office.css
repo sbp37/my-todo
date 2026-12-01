@@ -1,37 +1,42 @@
 /* ============ 피클 비서실 (홈 맨 위) ============ */
 /* 부동산 탭(사이트를 열면 처음 보이는 화면) 맨 위에 붙는 카드.
-   보이기/숨기기는 pickle-office.js가 정한다(가족 공유 키에서는 숨김). */
+   보이기/숨기기는 pickle-office.js가 정한다(가족 공유 키·연결 전 화면에서는 숨김). */
 .pickle-office{
-  margin-top:14px;padding:16px 18px 14px;
+  margin-top:14px;padding:16px 18px;
   background:linear-gradient(158deg,#fffdfa 0%,#fdf8f3 58%,#f7f1e9 100%);
   border-color:#eadfd2;
 }
 .pickle-office[hidden]{display:none}
-.po-head{display:grid;grid-template-columns:172px minmax(0,1fr);gap:18px;align-items:center}
+
+/* 일러스트는 왼쪽에 두고, 오른쪽에 인사말과 현황 4칸을 쌓는다 */
+.po-inner{display:grid;grid-template-columns:180px minmax(0,1fr);gap:12px 18px;align-items:start}
 .po-art{
+  grid-column:1;grid-row:1/span 2;align-self:center;
   width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;display:block;
   border-radius:14px;border:1px solid #eee4d8;background:#fff;
   box-shadow:0 1px 2px rgba(63,52,43,.04),0 8px 18px rgba(63,52,43,.06);
 }
-.po-copy{min-width:0}
+.po-copy{grid-column:2;grid-row:1;min-width:0}
 .po-eyebrow{
   display:inline-flex;align-items:center;gap:5px;
   font-size:10px;font-weight:800;letter-spacing:.16em;color:#2547a8;
 }
 .po-eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:#d9532f}
-.po-copy h2{
-  margin:4px 0 3px;font:600 20px/1.2 Georgia,"Times New Roman",serif;
-  letter-spacing:.01em;color:var(--ink)
-}
+.po-copy h2{margin:4px 0 3px;font:600 20px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:var(--ink)}
 .po-copy p{margin:0;font-size:var(--fs-md);color:var(--ink-2);line-height:1.5}
-.po-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0}
-.po-row{
-  display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;
-  padding:10px 12px;background:rgba(255,255,255,.72);border:1px solid #f0e7dc;border-radius:var(--r-md);
+
+.po-list{
+  grid-column:2;grid-row:2;list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
 }
-.po-ico{font-size:15px;line-height:1.35}
+.po-row{
+  display:grid;grid-template-columns:22px minmax(0,1fr);gap:7px;align-items:start;
+  padding:9px 11px;background:rgba(255,255,255,.74);border:1px solid #f0e7dc;border-radius:var(--r-md);
+}
+.po-ico{font-size:14px;line-height:1.4}
+.po-body{min-width:0}
 .po-body b{display:block;font-size:var(--fs-sm);font-weight:800;color:var(--ink);letter-spacing:.01em}
-.po-body span{display:block;margin-top:2px;font-size:var(--fs-sm);color:var(--muted);line-height:1.5}
+.po-body span{display:block;margin-top:2px;font-size:var(--fs-sm);color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
 .po-body span.po-line-strong{color:var(--ink-2);font-weight:600}
 /* .po-body span{display:block}보다 우선해서 배지가 한 줄 안에 붙게 한다 */
 .po-body .po-dday{
@@ -40,15 +45,18 @@
   letter-spacing:.02em;vertical-align:2px;white-space:nowrap
 }
 .po-body .po-dday[hidden]{display:none}
+
 @media(max-width:680px){
-  .pickle-office{margin-top:12px;padding:14px 14px 12px}
-  .po-head{grid-template-columns:82px minmax(0,1fr);gap:12px}
-  .po-art{border-radius:12px}
+  .pickle-office{margin-top:12px;padding:14px}
+  .po-inner{grid-template-columns:88px minmax(0,1fr);gap:10px 12px}
+  .po-art{grid-column:1;grid-row:1;border-radius:12px}
+  .po-copy{grid-column:2;grid-row:1;align-self:center}
   .po-copy h2{font-size:17px}
   .po-copy p{font-size:var(--fs-sm)}
-  .po-list{grid-template-columns:minmax(0,1fr);gap:7px;margin-top:12px}
+  .po-list{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:2px}
   .po-row{padding:9px 11px}
 }
 @media(max-width:400px){
-  .po-head{grid-template-columns:72px minmax(0,1fr)}
+  .po-inner{grid-template-columns:74px minmax(0,1fr)}
+  .po-copy h2{font-size:16px}
 }
