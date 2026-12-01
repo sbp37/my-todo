@@ -7,7 +7,7 @@
   border-color:#eadfd2;
 }
 .pickle-office[hidden]{display:none}
-.po-head{display:grid;grid-template-columns:148px minmax(0,1fr);gap:16px;align-items:center}
+.po-head{display:grid;grid-template-columns:172px minmax(0,1fr);gap:18px;align-items:center}
 .po-art{
   width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;display:block;
   border-radius:14px;border:1px solid #eee4d8;background:#fff;
@@ -33,12 +33,13 @@
 .po-body b{display:block;font-size:var(--fs-sm);font-weight:800;color:var(--ink);letter-spacing:.01em}
 .po-body span{display:block;margin-top:2px;font-size:var(--fs-sm);color:var(--muted);line-height:1.5}
 .po-body span.po-line-strong{color:var(--ink-2);font-weight:600}
-.po-dday{
-  display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;
+/* .po-body span{display:block}보다 우선해서 배지가 한 줄 안에 붙게 한다 */
+.po-body .po-dday{
+  display:inline-block;margin:0 0 0 5px;padding:1px 6px;border-radius:999px;
   background:#fbeee7;color:#b4532f;font-size:10.5px;font-weight:800;
-  letter-spacing:.02em;vertical-align:1px
+  letter-spacing:.02em;vertical-align:2px;white-space:nowrap
 }
-.po-dday[hidden]{display:none}
+.po-body .po-dday[hidden]{display:none}
 @media(max-width:680px){
   .pickle-office{margin-top:12px;padding:14px 14px 12px}
   .po-head{grid-template-columns:82px minmax(0,1fr);gap:12px}
